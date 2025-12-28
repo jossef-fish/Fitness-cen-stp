@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE FITNESS CENTER | Premium 3D Legacy</title>
+    <meta name="description" content="An immersive 3D fitness journey in Sitapur. Architecture for the body, legacy for the mind.">
+    
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.11.2?external=react,react-dom",
+    "lucide-react": "https://esm.sh/lucide-react@0.263.1?external=react",
+    "@google/genai": "https://esm.sh/@google/genai@0.10.0",
+    "framer-motion": "https://esm.sh/framer-motion@10.12.16?external=react,react-dom",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --brand-orange: #ff5f1f;
+        --vanta-black: #020202;
+        --glass-white: rgba(255, 255, 255, 0.03);
+      }
+      body { 
+        font-family: 'Inter', sans-serif; 
+        background-color: var(--vanta-black);
+        color: #fff;
+        overflow-x: hidden;
+        perspective: 2000px; /* Increased for deeper 3D feel */
+      }
+      h1, h2, h3, .font-oswald { 
+        font-family: 'Oswald', sans-serif; 
+        text-transform: uppercase;
+        letter-spacing: -0.05em;
+      }
+      .glass-premium {
+        background: var(--glass-white);
+        backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      .orange-glow-heavy {
+        text-shadow: 0 0 60px rgba(255, 95, 31, 0.6);
+      }
+      .noise-overlay::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0.04;
+        background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+      }
+      .spotlight {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: radial-gradient(circle 600px at var(--x, 50%) var(--y, 50%), rgba(255,95,31,0.05), transparent 80%);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #222;
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--brand-orange);
+      }
+      .section-3d-stage {
+        transform-style: preserve-3d;
+      }
+    </style>
+</head>
+<body class="bg-[#020202] text-white noise-overlay">
+    <div class="spotlight" id="global-spotlight"></div>
+    <div id="root"></div>
+    <script>
+      document.addEventListener('mousemove', (e) => {
+        const x = e.clientX + 'px';
+        const y = e.clientY + 'px';
+        document.getElementById('global-spotlight').style.setProperty('--x', x);
+        document.getElementById('global-spotlight').style.setProperty('--y', y);
+      });
+    </script>
+</body>
+</html>
